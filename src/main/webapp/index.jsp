@@ -51,7 +51,7 @@ footer{background:var(--top);color:#fff;text-align:center;padding:22px}
 <nav class="sub"><button class="nav" data-dept="All">☰ All</button><button class="nav" data-dept="Fashion">Fashion</button><button class="nav" data-dept="Tech">Electronics</button><button class="nav" data-dept="Home">Home</button><button class="nav" data-dept="Accessories">Accessories</button><a class="nav" href="#deal">Today’s deal</a></nav>
 </header>
 
-<section class="hero"><h1>Get 70% off your first order</h1><p>Limited-time welcome offer for new NexusShop shoppers.</p><a href="#products"><button class="buy">Shop now</button></a></section>
+<section class="hero"><h1>Get 70% off your first order</h1><p>Limited-time welcome offer for ola and new  NexusShop shoppers.</p><a href="#products"><button class="buy">Shop now</button></a></section>
 
 <main class="wrap">
 <div class="tiles" id="tiles"></div>
