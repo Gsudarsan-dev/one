@@ -17,6 +17,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-deco
 .search button{border:0;background:var(--buy);color:#222;padding:0 20px;border-radius:0 6px 6px 0;font-weight:bold}
 .nav{background:none;border:1px solid transparent;color:#fff;padding:5px 8px;text-align:left;border-radius:4px}.nav:hover{border-color:#fff}
 .hero{min-height:300px;padding:45px 6%;color:#fff;background:linear-gradient(90deg,#1d0f38ee,#1d0f3833),url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80") center/cover}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-bottom:80px}.hero .art{width:min(100%,320px);height:auto;border-radius:8px}
 .hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 8px}
 .wrap{max-width:1400px;margin:auto;padding:16px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:-60px;position:relative}
@@ -51,7 +52,7 @@ footer{background:var(--top);color:#fff;text-align:center;padding:22px}
 <nav class="sub"><button class="nav" data-dept="All">☰ All</button><button class="nav" data-dept="Fashion">Fashion</button><button class="nav" data-dept="Tech">Electronics</button><button class="nav" data-dept="Home">Home</button><button class="nav" data-dept="Accessories">Accessories</button><a class="nav" href="#deal">Today’s deal</a></nav>
 </header>
 
-<section class="hero"><h1>Get 70% off your first order</h1><p>Limited-time welcome offer for new NexusShop shoppers.</p><a href="#products"><button class="buy">Shop now</button></a></section>
+<section class="hero"><div><h1>Get 70% off your first order</h1><p>Limited-time welcome offer for new NexusShop shoppers.</p><a href="#products"><button class="buy">Shop now</button></a></div><img class="art" src="Nataraja_s_Fiery_Temple_Dance.png" alt="Shiva as Nataraja, dancing"></section>
 
 <main class="wrap">
 <div class="tiles" id="tiles"></div>
