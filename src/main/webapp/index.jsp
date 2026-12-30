@@ -19,6 +19,7 @@ main{padding:16px 4%}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:12px}
 .card{border:1px solid #dde5e5;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .pic{display:grid;place-items:center;height:140px;font-size:72px;background:#eef6f6;color:inherit;border-radius:8px}
+.pic{width:100%;height:200px;padding:0;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
 .rate{background:#0f766e;color:#fff;border-radius:5px;padding:1px 7px;font-size:12px}
 .price{font-size:19px;font-weight:700}del{color:#777;font-size:13px}.off{color:#c2343f;font-weight:600}
 dialog{border:0;border-radius:14px;width:min(420px,92vw);padding:22px}dialog::backdrop{background:#0008}
@@ -30,7 +31,7 @@ footer{padding:24px;text-align:center;background:#0f4c5c;color:#fff}
 </style>
 </head>
 <body>
-<header><span class="logo">BazaarNest</span><input id="q" type="search" placeholder="Search mobiles, fashion, grocery and more" aria-label="Search"><button id="open">🛒 Cart (<span id="count">0</span>)</button></header>
+<header><span class="logo">BazaarNest</span><input id="q" type="search" placeholder="Search electronics, fashion, home and more" aria-label="Search"><button id="open">🛒 Cart (<span id="count">0</span>)</button></header>
 <nav class="deps" id="deps"></nav>
 <main>
 <section class="banner" id="banner"></section>
@@ -48,20 +49,19 @@ footer{padding:24px;text-align:center;background:#0f4c5c;color:#fff}
 
 <script>
 // Strings are joined with + because JSP treats dollar-brace text as its own expressions.
-var D=[["All","🛍️"],["Mobiles","📱"],["Electronics","💻"],["Fashion","👕"],["Appliances","📺"],["Grocery","🛒"]];
+var D=[["All","🛍️"],["Electronics","💻"],["Fashion","👕"],["Accessories","⌚"],["Home","🏠"]];
+function img(id,name){return '<img src="https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=600&q=80" alt="'+name+'">'}
 // name, department, price, MRP, rating, icon, description
 var P=[
-["5G smartphone, 128 GB","Mobiles",15999,19999,4.4,"📱","6.6 inch display and 5000 mAh battery."],
-["Feature phone","Mobiles",1299,1599,4.1,"☎️","Long battery life with FM radio."],
-["Thin laptop, 16 GB RAM","Electronics",52990,64990,4.5,"💻","Light laptop for study and work."],
-["Wireless headphones","Electronics",1799,2999,4.2,"🎧","Up to 30 hours of playback."],
-["Cotton kurta","Fashion",699,1199,4.3,"👘","Soft cotton, regular fit."],
-["Running shoes","Fashion",1499,2499,4.0,"👟","Cushioned sole for daily runs."],
-["43 inch smart TV","Appliances",23999,32999,4.4,"📺","Full HD with streaming apps."],
-["Mixer grinder","Appliances",2499,3499,4.3,"🥣","750 W motor with three jars."],
-["Basmati rice, 5 kg","Grocery",549,699,4.6,"🍚","Long grain aged rice."],
-["Filter coffee, 500 g","Grocery",325,399,4.5,"☕","South Indian coffee and chicory blend."]];
-var B=[["Get 70% off your first order","Welcome offer for new shoppers","#0f766e"],["Mobile week","Phones from ₹1,299","#5b3a8c"],["Stock your kitchen","Rice, coffee and appliances","#a8432f"]];
+["Wireless headphones","Electronics",1799,2999,4.2,"1505740420928-5e560c06d30e","Over-ear headphones with soft cushions."],
+["Thin laptop, 16 GB RAM","Electronics",52990,64990,4.5,"1517336714731-489689fd1ca8","Light laptop for study and work."],
+["Camera","Electronics",8999,11999,4.3,"1516035069371-29a1b244cc32","Compact camera for everyday photos."],
+["Everyday clothing","Fashion",699,1199,4.3,"1490481651871-ab68de25d43d","Comfortable everyday wear."],
+["Running shoes","Fashion",1499,2499,4.0,"1542291026-7eec264c27ff","Cushioned sole for daily runs."],
+["Smartwatch","Accessories",2999,4999,4.4,"1523275335684-37898b6baf30","Simple smartwatch with a light strap."],
+["Ceramic table set","Home",1299,1899,4.6,"1578749556568-bc2c40e68b61","Plates and bowls for daily dining."],
+["Desk lamp","Home",899,1299,4.4,"1507473885765-e6ed057f782c","Warm light for your desk."]];
+var B=[["Get 70% off your first order","Welcome offer for new shoppers","#0f766e"],["Tech week","Headphones from ₹1,799","#5b3a8c"],["Refresh your home","Plates, bowls and lamps","#a8432f"]];
 var dep="All",cart={},slide=0;
 function $(id){return document.getElementById(id)}
 function rs(n){return "₹"+n.toLocaleString("en-IN")}
@@ -72,7 +72,7 @@ function render(){
  var list=P.map(function(p,i){return i}).filter(function(i){var p=P[i];return (dep==="All"||p[1]===dep)&&(p[0]+p[1]).toLowerCase().indexOf(q)>-1&&p[2]<=+$("max").value&&(!$("top").checked||p[4]>=4.3)});
  if(s)list.sort(function(a,b){return s*(P[a][2]-P[b][2])});
  $("title").textContent=(dep==="All"?"All products":dep)+" ("+list.length+")";
- $("grid").innerHTML=list.map(function(i){var p=P[i];return '<article class="card"><button class="pic" data-view="'+i+'" aria-label="View '+p[0]+'">'+p[5]+'</button><b>'+p[0]+'</b><div><span class="rate">'+p[4]+' ★</span></div>'+price(p)+'<button data-add="'+i+'">Add to cart</button></article>'}).join("")||"<p>No products found. Try another search or filter.</p>";
+ $("grid").innerHTML=list.map(function(i){var p=P[i];return '<article class="card"><button class="pic" data-view="'+i+'" aria-label="View '+p[0]+'">'+img(p[5],p[0])+'</button><b>'+p[0]+'</b><div><span class="rate">'+p[4]+' ★</span></div>'+price(p)+'<button data-add="'+i+'">Add to cart</button></article>'}).join("")||"<p>No products found. Try another search or filter.</p>";
 }
 function count(){var n=0;for(var k in cart)n+=cart[k];$("count").textContent=n}
 function show(html){$("box").innerHTML=html+'<button class="plain" data-close="1">Close</button>';if(!$("box").open)$("box").showModal()}
@@ -87,7 +87,7 @@ document.addEventListener("click",function(e){
  if(a.dep){dep=a.dep;render()}
  if(a.add){cart[a.add]=(cart[a.add]||0)+1;count();if(a.stay)showCart();else t.textContent="Added ✓"}
  if(a.less){if(!--cart[a.less])delete cart[a.less];count();showCart()}
- if(a.view){var p=P[a.view];show('<div class="pic">'+p[5]+'</div><h2>'+p[0]+'</h2><p>'+p[6]+'</p>'+price(p)+'<p><button data-add="'+a.view+'">Add to cart</button></p>')}
+ if(a.view){var p=P[a.view];show('<div class="pic">'+img(p[5],p[0])+'</div><h2>'+p[0]+'</h2><p>'+p[6]+'</p>'+price(p)+'<p><button data-add="'+a.view+'">Add to cart</button></p>')}
  if(t.id==="open")showCart();
  if(a.close)$("box").close();
  if(a.checkout)show('<h2>Delivery details (demo)</h2><p>Use sample details only.</p><form id="order"><input required placeholder="Name"><input required placeholder="Address"><input required pattern="[0-9]{6}" placeholder="6-digit PIN code"><button>Place demo order</button></form><br>');
