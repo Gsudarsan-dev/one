@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NexusShopy: Online shopping</title>
+<title>NexusShop: Online shopping</title>
 <style>
 :root{--top:#2b1650;--sub:#432a72;--buy:#ffc83d;--link:#0b6e75;--bg:#e9ebf0;--card:#fff;--ink:#17151d;--mute:#62606b;--line:#d9d8e0}
 .dark{--bg:#121117;--card:#1e1c26;--ink:#f1f0f5;--mute:#aaa7b5;--line:#373444;--link:#63c9d0}
@@ -51,7 +51,7 @@ footer{background:var(--top);color:#fff;text-align:center;padding:22px}
 <nav class="sub"><button class="nav" data-dept="All">☰ All</button><button class="nav" data-dept="Fashion">Fashion</button><button class="nav" data-dept="Tech">Electronics</button><button class="nav" data-dept="Home">Home</button><button class="nav" data-dept="Accessories">Accessories</button><a class="nav" href="#deal">Today’s deal</a></nav>
 </header>
 
-<section class="hero"><h1>Get 70% off your first order</h1><p>Limited-time welcome offer for ola and new  NexusShop shoppers.</p><a href="#products"><button class="buy">Shop now</button></a></section>
+<section class="hero"><h1>Get 70% off your first order</h1><p>Limited-time welcome offer for old and new users  NexusShop shoppers.</p><a href="#products"><button class="buy">Shop now</button></a></section>
 
 <main class="wrap">
 <div class="tiles" id="tiles"></div>
